@@ -4,6 +4,8 @@ A plain QR code generator: type text or a link and get a black-on-white QR
 code that updates as you type. No ads, no tracking, no logos in the code.
 Everything runs in the browser; the server only hands out static files.
 
+**Use it at <https://qr.colinrueegg.com>.**
+
 - Error correction level (low, medium, quartile, high)
 - Adjustable border (quiet zone)
 - Download as PNG (at least 1024 px, sharp edges) or SVG
