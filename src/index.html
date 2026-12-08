@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Make a plain QR code. Everything happens in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <title>QR code generator</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="qrcodegen.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>QR code generator</h1>
+      <p class="lede">Type text or a link and get a plain QR code. Nothing leaves your browser.</p>
+    </header>
+
+    <div class="layout">
+      <section class="controls" aria-label="Settings">
+        <label for="text">Text or link</label>
+        <textarea id="text" rows="2" spellcheck="false" autocomplete="off"
+          placeholder="https://example.org" autofocus></textarea>
+        <p id="count" class="hint" aria-live="polite"></p>
+
+        <fieldset>
+          <legend>Error correction</legend>
+          <div class="segmented">
+            <input type="radio" name="ecc" id="ecc-l" value="L"><label for="ecc-l" title="Recovers about 7% damage">Low</label>
+            <input type="radio" name="ecc" id="ecc-m" value="M" checked><label for="ecc-m" title="Recovers about 15% damage">Medium</label>
+            <input type="radio" name="ecc" id="ecc-q" value="Q"><label for="ecc-q" title="Recovers about 25% damage">Quartile</label>
+            <input type="radio" name="ecc" id="ecc-h" value="H"><label for="ecc-h" title="Recovers about 30% damage">High</label>
+          </div>
+          <p class="hint">Higher levels survive more damage but make the code denser.</p>
+        </fieldset>
+
+        <label for="border">Border <output id="border-value" for="border">4</output></label>
+        <input type="range" id="border" min="0" max="10" value="4">
+      </section>
+
+      <section class="preview" aria-label="QR code">
+        <div class="code" id="code" role="img" aria-label="QR code"></div>
+        <p id="meta" class="meta" aria-live="polite"></p>
+        <div class="actions">
+          <button type="button" id="download-png">Download PNG</button>
+          <button type="button" id="download-svg" class="secondary">Download SVG</button>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Built on <a href="https://github.com/nayuki/QR-Code-generator">Project Nayuki's QR Code generator library</a>.
+    </footer>
+  </main>
+</body>
+</html>

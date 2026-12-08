@@ -1,0 +1,11 @@
+# Compiled from src/qrcodegen.ts during the Docker build
+src/qrcodegen.js
+node_modules/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
